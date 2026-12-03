@@ -22,7 +22,7 @@ final class AppUpdates {
     JSONArray rows=new JSONArray(b.toString("UTF-8"));long installed=a.getPackageManager().getPackageInfo(a.getPackageName(),0).getLongVersionCode();
     if(rows.length()==0||rows.getJSONObject(0).getLong("version_code")<=installed){if(manual)notify(a,"Nenhuma atualização disponível");return;}
     JSONObject row=rows.getJSONObject(0);String link=row.getString("apk_url");
-    if(!link.startsWith("https://github.com/gocalvestec-stack/DNA_CABULOSO-/releases/download/"))throw new java.io.IOException("Link inválido");
+    if(!link.equals("https://github.com/gocalvestec-stack/DNA_CABULOSO-/releases/latest/download/DNA-CABULOSO.apk")&&!link.startsWith("https://github.com/gocalvestec-stack/DNA_CABULOSO-/releases/download/"))throw new java.io.IOException("Link inválido");
     a.runOnUiThread(()->{if(a.isFinishing()||a.isDestroyed())return;new AlertDialog.Builder(a).setTitle("Atualização disponível").setMessage("Versão "+row.optString("version_name")+". Baixe e confirme a instalação no Android.").setNegativeButton("Depois",null).setPositiveButton("Atualizar",(d,x)->{try{a.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(link)));}catch(Exception e){notify(a,"Não foi possível abrir o download");}}).show();});
    }catch(Exception e){if(manual)notify(a,"Não foi possível consultar atualizações");}finally{if(c!=null)c.disconnect();}
   }).start();
