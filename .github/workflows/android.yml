@@ -60,4 +60,8 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$RUNNER_TEMP/DNA-CABULOSO.apk"
           VERSION=$(sed -nE 's/.*versionCode = ([0-9]+).*/\1/p' app/build.gradle.kts)
           test -n "$VERSION"
-          gh release create "v$VERSION" "$RUNNER_TEMP/DNA-CABULOSO.apk" --title "DNA-CABULOSO v$VERSION" --notes "APK Android" --target "$GITHUB_SHA"
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Versão já publicada; aumente versionCode para distribuir outra atualização."
+          else
+            gh release create "v$VERSION" "$RUNNER_TEMP/DNA-CABULOSO.apk" --title "DNA-CABULOSO v$VERSION" --notes "APK Android" --target "$GITHUB_SHA"
+          fi
